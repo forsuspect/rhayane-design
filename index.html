@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rhayane Santos - Design de Sobrancelhas</title>
+    <meta name="description"
+        content="Especialista em design de sobrancelhas. Realce sua beleza natural com um atendimento personalizado.">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="#" class="logo">Rhayane <span>Santos</span></a>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#agendamento">Agendamento</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero section">
+        <div class="container hero-container">
+            <div class="hero-content reveal">
+                <h1>Realce sua beleza com um design de sobrancelhas feito com cuidado, técnica e personalidade.</h1>
+                <p>Descubra a versão mais confiante de si mesma através de um olhar expressivo e marcante.</p>
+                <a href="#agendamento" class="btn btn-primary">Agendar meu horário</a>
+            </div>
+            <div class="hero-image reveal delay-1">
+                <div class="image-wrapper">
+                    <img src="img/WhatsApp Image 2026-05-02 at 08.19.06.jpeg" alt="Rhayane Santos">
+                    <div class="decorative-element"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Section -->
+    <section id="sobre" class="sobre section bg-light">
+        <div class="container sobre-container">
+            <div class="sobre-image reveal">
+                <img src="img/{24CA6380-A52D-4E7A-99DD-18CF71661C5F}.png" alt="Sobre Rhayane Santos">
+            </div>
+            <div class="sobre-content reveal delay-1">
+                <h2 class="section-title">Sobre Mim</h2>
+                <p><strong>Rhayane Santos</strong> é especialista em design de sobrancelhas, oferecendo um atendimento
+                    personalizado para valorizar a beleza natural de cada cliente.</p>
+                <p>Com um foco no <em>atendimento humanizado</em>, cada procedimento é realizado com técnica apurada,
+                    cuidado extremo e produtos de alta qualidade. Nosso objetivo não é apenas transformar o seu olhar,
+                    mas também elevar a sua autoestima, garantindo um momento de relaxamento e confiança.</p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-heart"></i>
+                        <span>Atendimento Humanizado</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-gem"></i>
+                        <span>Técnica & Qualidade</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="servicos section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title text-center">Nossos Serviços</h2>
+                <p class="text-center">Técnicas exclusivas para o seu rosto.</p>
+            </div>
+            <div class="cards-grid">
+                <!-- Card 1 -->
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-cut"></i></div>
+                    <h3>Design de Sobrancelhas</h3>
+                    <p>Mapeamento facial para encontrar o formato ideal para o seu rosto.</p>
+                    <a href="#agendamento" class="btn btn-outline"
+                        onclick="selectService('Design de Sobrancelhas')">Agendar</a>
+                </div>
+                <!-- Card 2 -->
+                <div class="card reveal delay-1">
+                    <div class="card-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3>Design com Henna</h3>
+                    <p>Preenchimento e realce das sobrancelhas, com efeito natural ou marcante.</p>
+                    <a href="#agendamento" class="btn btn-outline"
+                        onclick="selectService('Design com Henna')">Agendar</a>
+                </div>
+                <!-- Card 3 -->
+                <div class="card reveal delay-2">
+                    <div class="card-icon"><i class="fas fa-magic"></i></div>
+                    <h3>Limpeza de Sobrancelhas</h3>
+                    <p>Remoção de excessos para manter o formato sempre limpo e alinhado.</p>
+                    <a href="#agendamento" class="btn btn-outline"
+                        onclick="selectService('Limpeza de Sobrancelhas')">Agendar</a>
+                </div>
+                <!-- Card 4 -->
+                <div class="card reveal">
+                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
+                    <h3>Buço</h3>
+                    <p>Epilação delicada da região do buço, garantindo uma pele lisa.</p>
+                    <a href="#agendamento" class="btn btn-outline" onclick="selectService('Buço')">Agendar</a>
+                </div>
+                <!-- Card 5 -->
+                <div class="card reveal delay-1">
+                    <div class="card-icon"><i class="fas fa-sync-alt"></i></div>
+                    <h3>Manutenção</h3>
+                    <p>Cuidados contínuos para manter seu design sempre impecável.</p>
+                    <a href="#agendamento" class="btn btn-outline" onclick="selectService('Manutenção')">Agendar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agendamento Section -->
+    <section id="agendamento" class="agendamento section bg-light">
+        <div class="container agendamento-container">
+            <div class="agendamento-info reveal">
+                <h2 class="section-title">Agende seu Horário</h2>
+                <p>Preencha os dados ao lado para reservar o seu momento de cuidado. Entraremos em contato para
+                    confirmar.</p>
+            </div>
+            <div class="agendamento-form reveal delay-1">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="nome">Nome Completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">WhatsApp / Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="15" minlength="14" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="servico">Serviço Desejado</label>
+                        <select id="servico" name="servico" required>
+                            <option value="" disabled selected>Selecione um serviço</option>
+                            <option value="Design de Sobrancelhas">Design de Sobrancelhas</option>
+                            <option value="Design com Henna">Design com Henna</option>
+                            <option value="Limpeza de Sobrancelhas">Limpeza de Sobrancelhas</option>
+                            <option value="Buço">Buço</option>
+                            <option value="Manutenção">Manutenção</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="data">Data</label>
+                            <input type="date" id="data" name="data" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="horario">Horário Disponível</label>
+                            <select id="horario" name="horario" required>
+                                <option value="" disabled selected>Escolha o horário</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Confirmar Agendamento</button>
+                </form>
+
+                <!-- Success Message Container -->
+                <div id="successMessage" class="success-message hidden">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Agendamento realizado com sucesso!</h3>
+                    <p>Confira os dados abaixo. Rhayane entrará em contato para confirmar seu horário.</p>
+                    <div class="booking-details">
+                        <p><strong>Nome:</strong> <span id="resNome"></span></p>
+                        <p><strong>Serviço:</strong> <span id="resServico"></span></p>
+                        <p><strong>Data:</strong> <span id="resData"></span></p>
+                        <p><strong>Horário:</strong> <span id="resHorario"></span></p>
+                    </div>
+                    <button id="btnWhatsapp" class="btn btn-whatsapp btn-block">
+                        <i class="fab fa-whatsapp"></i> Enviar pelo WhatsApp
+                    </button>
+                    <button id="btnNovoAgendamento" class="btn btn-outline btn-block mt-3">Novo Agendamento</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato Section -->
+    <section id="contato" class="contato section">
+        <div class="container contato-container">
+            <div class="contato-info reveal">
+                <h2 class="section-title">Contato e Localização</h2>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>(00) 00000-0000</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <h4>Instagram</h4>
+                        <p><a href="#">@rhayaneSantos.design</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <h4>Endereço</h4>
+                        <p>Rua da Beleza, 123 - Centro<br>Cidade - Estado, 00000-000</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="far fa-clock"></i>
+                    <div>
+                        <h4>Horário de Funcionamento</h4>
+                        <p>Segunda a Sexta: 09h às 18h<br>Sábado: 09h às 13h</p>
+                    </div>
+                </div>
+                <div style="margin-top: 30px;">
+                    <a href="#" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Falar no WhatsApp</a>
+                </div>
+            </div>
+            <div class="contato-map reveal delay-1">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>Espaço reservado para o Mapa</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-container">
+            <div id="secret-admin-btn" class="footer-logo" style="user-select: none;">Rhayane <span>Santos</span></div>
+            <p class="footer-phrase">"Beleza, cuidado e autoestima em cada detalhe."</p>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+            </div>
+            <p class="copyright">&copy; <span id="currentYear"></span> Feito por <a
+                    href="https://www.instagram.com/arantessbruno" target="_blank">Bruno Arantes</a></p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

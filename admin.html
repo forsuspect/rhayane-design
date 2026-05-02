@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Administrativa | Rhayane Santos</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styles -->
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-wrapper">
+        <div class="login-card">
+            <div class="login-logo">Rhayane <span>Santos</span></div>
+            <h2>Central Administrativa</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Nome de Usuário</label>
+                    <input type="text" id="username" name="username" autocomplete="username" placeholder="Ex: admin"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" name="password" autocomplete="current-password"
+                        placeholder="Digite sua senha" required>
+                </div>
+                <div class="form-group remember-group">
+                    <label class="custom-checkbox">
+                        <input type="checkbox" id="remember-me" checked>
+                        <span class="checkmark"></span>
+                        Lembrar minha senha
+                    </label>
+                </div>
+                <p id="login-error" class="error-msg hidden">Usuário ou senha incorretos!</p>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin-dashboard" class="dashboard-wrapper hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">RS <span>Admin</span></div>
+            <ul class="sidebar-menu">
+                <li class="active" data-target="view-dashboard"><a href="#"><i class="fas fa-home"></i> Dashboard</a>
+                </li>
+                <li data-target="view-clientes"><a href="#"><i class="fas fa-users"></i> Clientes</a></li>
+                <li data-target="view-configuracoes"><a href="#"><i class="fas fa-cog"></i> Configurações</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <button id="btn-logout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar">
+                <div class="topbar-title">
+                    <button id="mobile-toggle" class="mobile-toggle"><i class="fas fa-bars"></i></button>
+                    <h1>Visão Geral</h1>
+                </div>
+                <div class="topbar-user">
+                    <div class="user-info">
+                        <span class="user-name" id="topbar-user-name">Administrador</span>
+                        <span class="user-role">Rhayane Santos Design</span>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- VIEWS CONTAINER -->
+            <div class="views-container" style="padding-bottom: 30px;">
+
+                <!-- DASHBOARD VIEW -->
+                <div id="view-dashboard" class="view-section active">
+                    <!-- Dashboard Cards -->
+                    <div class="dashboard-cards">
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-primary"><i class="fas fa-calendar-check"></i></div>
+                            <div class="stat-info">
+                                <h3>Total de Agendamentos</h3>
+                                <p id="stat-total">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon" style="background-color: #ffc107; color: #fff;"><i
+                                    class="fas fa-clock"></i></div>
+                            <div class="stat-info">
+                                <h3>Pendentes</h3>
+                                <p id="stat-pending">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon" style="background-color: #28a745; color: #fff;"><i
+                                    class="fas fa-check-double"></i></div>
+                            <div class="stat-info">
+                                <h3>Confirmados</h3>
+                                <p id="stat-confirmed">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon" style="background-color: #dc3545; color: #fff;"><i
+                                    class="fas fa-ban"></i></div>
+                            <div class="stat-info">
+                                <h3>Cancelados</h3>
+                                <p id="stat-canceled">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-secondary"><i class="fas fa-calendar-day"></i></div>
+                            <div class="stat-info">
+                                <h3>Agendamentos Hoje</h3>
+                                <p id="stat-today">0</p>
+                            </div>
+                        </div>
+                        <div class="card stat-card">
+                            <div class="stat-icon bg-accent"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3>Clientes Cadastradas</h3>
+                                <p id="stat-clients">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filters Section -->
+                    <div class="card filters-section" style="margin-top: 30px;">
+                        <h2>Gerenciar Agendamentos</h2>
+                        <div class="filters-grid">
+                            <div class="filter-group">
+                                <label for="search-name">Buscar por Cliente</label>
+                                <div class="search-input">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="search-name" placeholder="Nome da cliente...">
+                                </div>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-service">Filtrar por Serviço</label>
+                                <select id="filter-service">
+                                    <option value="">Todos os Serviços</option>
+                                    <option value="Design de Sobrancelhas">Design de Sobrancelhas</option>
+                                    <option value="Design com Henna">Design com Henna</option>
+                                    <option value="Limpeza de Sobrancelhas">Limpeza de Sobrancelhas</option>
+                                    <option value="Buço">Buço</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-date">Filtrar por Data</label>
+                                <input type="date" id="filter-date">
+                            </div>
+                            <div class="filter-group">
+                                <label for="filter-status">Filtrar por Status</label>
+                                <select id="filter-status">
+                                    <option value="">Todos os Status</option>
+                                    <option value="Pendente">Pendente</option>
+                                    <option value="Confirmado">Confirmado</option>
+                                    <option value="Cancelado">Cancelado</option>
+                                </select>
+                            </div>
+                            <div class="filter-group flex-end">
+                                <button id="btn-clear-filters" class="btn btn-outline"><i class="fas fa-times"></i>
+                                    Limpar Filtros</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Table Section -->
+                    <div class="card table-container">
+                        <div class="table-responsive">
+                            <table id="appointments-table" class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Cliente</th>
+                                        <th>Contato</th>
+                                        <th>Serviço</th>
+                                        <th>Data</th>
+                                        <th>Horário</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                    <!-- Rows will be injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                        <div id="no-data-msg" class="no-data hidden">
+                            <i class="fas fa-calendar-times"></i>
+                            <p>Nenhum agendamento encontrado.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLIENTES VIEW -->
+                <div id="view-clientes" class="view-section hidden">
+                    <div class="card table-container">
+                        <h2
+                            style="margin-bottom: 20px; font-size: 1.2rem; color: var(--color-primary); padding-bottom:10px; border-bottom:1px solid var(--color-border);">
+                            Lista de Clientes Cadastradas</h2>
+                        <div class="table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome da Cliente</th>
+                                        <th>WhatsApp</th>
+                                        <th>Total de Agendamentos Realizados</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="clients-table-body">
+                                    <!-- Rows will be injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CONFIGURAÇÕES VIEW -->
+                <div id="view-configuracoes" class="view-section hidden">
+                    <div class="card" style="padding: 30px;">
+                        <h2
+                            style="margin-bottom: 20px; font-size: 1.2rem; color: var(--color-primary); padding-bottom:10px; border-bottom:1px solid var(--color-border);">
+                            Configurações do Sistema</h2>
+                        <div style="max-width: 500px; margin-top: 20px;">
+                            <p style="margin-bottom: 20px; color: var(--color-text-light);">Aqui você pode visualizar as
+                                configurações da sua conta administrativa.</p>
+                            <form id="settings-form" style="display:flex; flex-direction:column; gap:15px;">
+                                <div class="form-group" style="text-align:left;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Seu Nome (Aparece
+                                        no topo)</label>
+                                    <input type="text" id="config-display-name" placeholder="Ex: Rhayane Santos"
+                                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; font-family:inherit;">
+                                </div>
+                                <div class="form-group" style="text-align:left;">
+                                    <label style="display:block; margin-bottom:5px; font-weight:600;">Usuário de
+                                        Acesso</label>
+                                    <input type="text" id="config-email" value="" disabled
+                                        style="width:100%; padding:10px; border:1px solid #ddd; border-radius:5px; background:#f9f9f9; color:#666;"
+                                        title="O usuário de acesso não pode ser alterado por aqui.">
+                                </div>
+                                <button type="submit" id="btn-save-settings" class="btn btn-primary"
+                                    style="align-self:flex-start; margin-top:10px;">Salvar Nome</button>
+                            </form>
+                            <hr style="margin: 30px 0; border: none; border-top: 1px solid var(--color-border);">
+                            <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px;">
+                                <p style="font-weight: 600; color: var(--color-text);">Sair do Sistema</p>
+                                <p style="color: var(--color-text-light); font-size: 0.9rem;">Encerre sua sessão atual no painel administrativo.</p>
+                                <button type="button" id="btn-logout-settings" class="btn btn-outline" style="color: var(--color-danger); border-color: var(--color-danger);"><i class="fas fa-sign-out-alt"></i> Sair da Conta</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Confirm Modal -->
+    <div id="confirm-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Atenção</h3>
+                <button class="close-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir este agendamento?</p>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-delete" class="btn btn-outline">Cancelar</button>
+                <button id="btn-confirm-delete" class="btn btn-danger">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="admin.js"></script>
+</body>
+
+</html>
